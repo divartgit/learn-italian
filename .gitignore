@@ -5,3 +5,5 @@ RESOURCES.md
 learning-records/
 .DS_Store
 .claude/
+tools/
+__pycache__/

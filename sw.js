@@ -1,8 +1,8 @@
 /* Офлайн-доступ: спершу мережа (щоб бачити нові уроки), без мережі — збережена копія. */
-const CACHE = 'learn-italian-v2';
+const CACHE = 'learn-italian-v3';
 const CORE = ['./', 'assets/course.css', 'assets/say.js', 'assets/quiz.js', 'assets/recall.js',
-  'assets/earpick.js', 'assets/progress.js', 'lessons/0001-non-ho-capito.html', 'lessons/0002-alla-cassa.html',
-  'reference/0001-sos.html', 'reference/0002-connettori.html', 'reference/0003-cassa.html'];
+  'assets/earpick.js', 'assets/progress.js', 'lessons/0001-non-ho-capito.html', 'lessons/0002-alla-cassa.html', 'lessons/0003-dove-trovo.html',
+  'reference/0001-sos.html', 'reference/0002-connettori.html', 'reference/0003-cassa.html', 'reference/0004-spesa.html'];
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)));
