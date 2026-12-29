@@ -1,0 +1,7 @@
+# Приватне: лишається тільки на цьому компʼютері, на сайт не потрапляє
+MISSION.md
+NOTES.md
+RESOURCES.md
+learning-records/
+.DS_Store
+.claude/

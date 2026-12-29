@@ -1,0 +1,182 @@
+/* course.css — shared stylesheet for the Italian workspace.
+   Tufte-inspired: generous margins, one measure of text, sidenotes, print-clean. */
+
+:root{
+  --paper:#fffdf8; --ink:#151310; --muted:#6b6459; --rule:#e2dbcc;
+  --accent:#7a2b16;      /* terracotta — used for Italian text */
+  --accent-soft:#fbf1ea;
+  --good:#2f6b3f; --bad:#9a2c2c;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Inter","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#14120f; --ink:#eee7db; --muted:#9d9484; --rule:#332e26;
+    --accent:#e0916f; --accent-soft:#241a14; --good:#77bb8a; --bad:#e08a8a;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#14120f; --ink:#eee7db; --muted:#9d9484; --rule:#332e26;
+  --accent:#e0916f; --accent-soft:#241a14; --good:#77bb8a; --bad:#e08a8a;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--paper); color:var(--ink); font-family:var(--serif);
+  font-size:19px; line-height:1.6; margin:0;
+  padding:4rem 1.5rem 6rem; -webkit-font-smoothing:antialiased;
+}
+main{max-width:38rem; margin:0 auto}
+h1,h2,h3{font-family:var(--sans); font-weight:600; line-height:1.25; letter-spacing:-.015em}
+h1{font-size:2rem; margin:0 0 .3rem}
+h2{font-size:1.15rem; margin:3rem 0 .8rem; padding-bottom:.35rem; border-bottom:1px solid var(--rule)}
+h3{font-size:1rem; margin:2rem 0 .5rem}
+p{margin:0 0 1.1rem}
+a{color:var(--accent); text-underline-offset:2px}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:.85em}
+
+/* --- masthead --- */
+.kicker{font-family:var(--sans); font-size:.72rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--muted); margin:0 0 .6rem}
+.standfirst{font-size:1.1rem; color:var(--muted); font-style:italic; margin:0 0 2.5rem}
+.meta{font-family:var(--sans); font-size:.78rem; color:var(--muted);
+  border-top:1px solid var(--rule); padding-top:.7rem; margin-top:2.5rem}
+
+/* --- Italian text --- */
+.it{color:var(--accent); font-style:italic}
+.stress{border-bottom:2px solid currentColor}
+
+/* --- the phrase card: the core teaching unit --- */
+.phrase{border-left:3px solid var(--accent); background:var(--accent-soft);
+  padding:.9rem 1.1rem; margin:0 0 1rem; border-radius:0 4px 4px 0}
+.phrase .say{font-size:1.35rem; color:var(--accent); font-style:italic; margin:0 0 .2rem;
+  display:flex; align-items:baseline; gap:.5rem; flex-wrap:wrap}
+.phrase .sounds{font-family:var(--sans); font-size:.82rem; color:var(--muted); margin:0 0 .35rem}
+.phrase .means{font-size:.95rem; margin:0}
+.phrase .lit{font-size:.85rem; color:var(--muted); font-style:italic; margin:.25rem 0 0}
+
+/* --- speak button (say.js) --- */
+button.speak{font:inherit; font-size:.75rem; font-family:var(--sans);
+  background:none; border:1px solid var(--rule); color:var(--muted);
+  border-radius:99px; padding:.1rem .6rem; cursor:pointer; font-style:normal; line-height:1.7}
+button.speak:hover{border-color:var(--accent); color:var(--accent)}
+button.speak[data-playing]{border-color:var(--accent); color:var(--accent)}
+
+/* --- dialogue --- */
+.dialogue{margin:0 0 1.4rem; padding:0; list-style:none}
+.dialogue li{display:grid; grid-template-columns:5.5rem 1fr; gap:.8rem;
+  padding:.45rem 0; border-bottom:1px dotted var(--rule)}
+.dialogue .who{font-family:var(--sans); font-size:.72rem; text-transform:uppercase;
+  letter-spacing:.08em; color:var(--muted); padding-top:.35rem}
+.dialogue .line{margin:0}
+.dialogue .line .en{display:block; font-size:.85rem; color:var(--muted)}
+
+/* --- callouts --- */
+.note{border:1px solid var(--rule); border-radius:5px; padding:.9rem 1.1rem;
+  margin:0 0 1.4rem; font-size:.92rem}
+.note .label{font-family:var(--sans); font-size:.7rem; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--muted); display:block; margin-bottom:.4rem}
+.note p:last-child{margin-bottom:0}
+.note.slavic{border-left:3px solid var(--muted)}
+.note.warn{border-left:3px solid var(--bad)}
+
+/* --- quiz (quiz.js) --- */
+.quiz{border:1px solid var(--rule); border-radius:6px; padding:1.1rem; margin:0 0 1.1rem}
+.quiz .q{font-family:var(--sans); font-size:.95rem; margin:0 0 .85rem; font-weight:500}
+.quiz .opts{display:flex; flex-direction:column; gap:.45rem}
+.quiz button.opt{font-family:var(--sans); font-size:.9rem; text-align:left; cursor:pointer;
+  background:var(--paper); color:var(--ink); border:1px solid var(--rule);
+  border-radius:4px; padding:.55rem .75rem; transition:border-color .12s}
+.quiz button.opt:hover:not(:disabled){border-color:var(--accent)}
+.quiz button.opt:disabled{cursor:default; opacity:.55}
+.quiz button.opt.right{border-color:var(--good); color:var(--good); opacity:1; font-weight:600}
+.quiz button.opt.wrong{border-color:var(--bad); color:var(--bad); opacity:1}
+.quiz .fb{font-size:.88rem; margin:.85rem 0 0; display:none}
+.quiz .fb.shown{display:block}
+.quiz .fb b{font-family:var(--sans); font-size:.78rem; letter-spacing:.06em; text-transform:uppercase}
+.quiz .fb.ok b{color:var(--good)} .quiz .fb.no b{color:var(--bad)}
+
+/* --- recall card (recall.js): retrieval before reveal --- */
+.recall{border:1px dashed var(--rule); border-radius:6px; padding:1rem; margin:0 0 .8rem}
+.recall .prompt{font-family:var(--sans); font-size:.95rem; margin:0}
+.recall .reveal{background:none; border:none; color:var(--accent); font:inherit;
+  font-family:var(--sans); font-size:.8rem; cursor:pointer; padding:.4rem 0 0; text-decoration:underline}
+.recall .answer{display:none; margin:.6rem 0 0}
+.recall .answer.shown{display:block}
+
+/* --- score bar --- */
+.score{position:sticky; bottom:0; background:var(--paper); border-top:1px solid var(--rule);
+  font-family:var(--sans); font-size:.8rem; color:var(--muted); padding:.6rem 0; margin-top:2rem}
+
+/* --- footer nav --- */
+.nav{display:flex; gap:1.2rem; flex-wrap:wrap; font-family:var(--sans);
+  font-size:.85rem; margin-top:2rem; padding-top:1rem; border-top:1px solid var(--rule)}
+
+/* --- reference-sheet specifics --- */
+table.ref{width:100%; border-collapse:collapse; font-size:.9rem; margin:0 0 1.4rem}
+table.ref th{font-family:var(--sans); font-size:.72rem; text-transform:uppercase;
+  letter-spacing:.08em; color:var(--muted); text-align:left; font-weight:500;
+  border-bottom:1px solid var(--ink); padding:.3rem .5rem .3rem 0}
+table.ref td{border-bottom:1px solid var(--rule); padding:.42rem .5rem .42rem 0; vertical-align:top}
+table.ref td:first-child{color:var(--accent); font-style:italic; white-space:nowrap}
+.wrap{overflow-x:auto}
+
+@media print{
+  :root{--paper:#fff; --ink:#000; --accent:#000; --accent-soft:#f4f4f4; --muted:#444; --rule:#bbb}
+  body{padding:0; font-size:11pt} button.speak,.score{display:none}
+  .quiz .fb{display:block!important} .recall .answer{display:block!important} .recall .reveal{display:none}
+  h2{page-break-after:avoid} .phrase,.note,.quiz{page-break-inside:avoid}
+}
+
+/* --- аудіо-тренажер (listen.js) --- */
+.drill{border:1px solid var(--rule); border-radius:6px; padding:1.1rem; margin:0 0 1.2rem}
+.drill .q{font-family:var(--sans); font-size:.95rem; margin:0 0 .85rem; font-weight:500}
+.drill-row{display:flex; gap:.5rem; flex-wrap:wrap; align-items:center}
+.drill-in{font:inherit; font-family:var(--sans); font-size:.95rem; width:7.5rem;
+  background:var(--paper); color:var(--ink); border:1px solid var(--rule);
+  border-radius:4px; padding:.45rem .6rem}
+.drill-in:focus{outline:none; border-color:var(--accent)}
+.drill-check{font-family:var(--sans); font-size:.85rem; cursor:pointer;
+  background:var(--accent); color:var(--paper); border:1px solid var(--accent);
+  border-radius:4px; padding:.45rem .9rem}
+.drill-check:disabled{opacity:.5; cursor:default}
+.drill-score{font-family:var(--sans); font-size:.8rem; color:var(--muted); margin:.7rem 0 0}
+@media print{.drill-row,.drill-score{display:none}}
+
+/* --- слуховий розділювач (earpick.js) --- */
+.earpick{border:1px solid var(--rule); border-radius:6px; padding:1.1rem; margin:0 0 1.2rem}
+.earpick .q{font-family:var(--sans); font-size:.95rem; margin:0 0 .85rem; font-weight:500}
+.earpick .opts{display:flex; gap:.45rem; flex-wrap:wrap; margin:.85rem 0 0}
+.earpick button.opt{font-family:var(--sans); font-size:.95rem; cursor:pointer; flex:1 1 8rem;
+  background:var(--paper); color:var(--accent); font-style:italic;
+  border:1px solid var(--rule); border-radius:4px; padding:.55rem .75rem; transition:border-color .12s}
+.earpick button.opt:hover:not(:disabled){border-color:var(--accent)}
+.earpick button.opt:disabled{cursor:default; opacity:.5}
+.earpick button.opt.right{border-color:var(--good); color:var(--good); opacity:1; font-weight:600}
+.earpick button.opt.wrong{border-color:var(--bad); color:var(--bad); opacity:1}
+.earpick .fb{font-size:.88rem; margin:.85rem 0 0; display:none}
+.earpick .fb.shown{display:block}
+.earpick .fb b{font-family:var(--sans); font-size:.78rem; letter-spacing:.06em; text-transform:uppercase}
+.earpick .fb.ok b{color:var(--good)} .earpick .fb.no b{color:var(--bad)}
+.earpick .fb .drill-check{margin-top:.6rem}
+@media print{.earpick .drill-row,.earpick .opts,.earpick .drill-score{display:none}}
+
+/* --- мобільна зручність: великі зони дотику --- */
+button.speak{font-size:.85rem; padding:.35rem .8rem; min-height:2.4rem; min-width:2.8rem}
+.quiz button.opt,.earpick button.opt{min-height:2.9rem; font-size:1rem}
+.recall .reveal{font-size:.95rem; padding:.7rem 0 .3rem; min-height:2.6rem}
+.it-inline{color:var(--accent); font-style:italic}
+@media (max-width:480px){
+  body{font-size:18px; padding:1.8rem 1.1rem 4rem}
+  h1{font-size:1.7rem} .dialogue li{grid-template-columns:4rem 1fr; gap:.6rem}
+  table.ref td:first-child{white-space:normal}
+}
+/* --- progress.js --- */
+.done-box{border:1px solid var(--rule); border-radius:6px; padding:1rem 1.1rem; margin:2rem 0}
+.done-box p{margin:.6rem 0 0; font-size:.92rem}
+.done-box button{font-family:var(--sans); font-size:1rem; min-height:2.9rem; cursor:pointer;
+  background:var(--accent); color:var(--paper); border:0; border-radius:4px; padding:.5rem 1.1rem}
+.status{font-family:var(--sans); font-size:.8rem; color:var(--muted); display:block}
+.status.due{color:var(--bad); font-weight:600}
+.no-voice{border-left:3px solid var(--bad); padding:.6rem 1rem; font-size:.92rem; margin:0 0 1.4rem}
+@media print{.done-box,.nav,.no-voice{display:none}}
